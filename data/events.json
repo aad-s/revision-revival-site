@@ -1,0 +1,18 @@
+[
+  {
+    "city": "Sydney",
+    "date": "2026-01-26",
+    "venue": "MIA, Liverpool, NSW",
+    "fullKhatmahs": 9
+  },
+  {
+    "city": "Melbourne",
+    "date": "2026-09-27",
+    "venue": "Preston Mosque, Melbourne, VIC",
+    "address": "90 Cramer Street, Preston",
+    "fullKhatmahs": 15,
+    "readers": 17,
+    "registeredListeners": 54,
+    "operationalVolunteers": 12
+  }
+]
