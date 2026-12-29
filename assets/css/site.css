@@ -39,7 +39,7 @@ h1, h2, h3, p, dl, dd {
   margin: 0;
 }
 
-h1, h2, h3, .wordmark {
+h1, h2, h3 {
   font-family: var(--display-font);
 }
 
@@ -127,9 +127,9 @@ a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  font-size: clamp(1.25rem, 3vw, 1.62rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.08rem, 2.5vw, 1.35rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
   line-height: 1.15;
   text-decoration: none;
 }
@@ -203,11 +203,9 @@ a {
 
 .hero-artwork {
   display: block;
-  width: 100%;
+  width: min(100%, 15.5rem);
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: 1px solid var(--line-dark);
+  justify-self: center;
 }
 
 .button {
@@ -248,21 +246,18 @@ a {
 
 .impact-inner {
   display: grid;
-  grid-template-columns: minmax(7rem, 1fr) minmax(0, 4fr);
-  align-items: start;
-  padding-block: clamp(1.65rem, 3vw, 2.4rem);
-}
-
-.impact h2 {
-  margin-top: 0.58rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: 0.95rem;
 }
 
 .impact-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.25fr;
+  display: flex;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
 }
 
-.impact-metrics > div,
 .gathering-metrics > div {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -271,7 +266,12 @@ a {
 }
 
 .impact-metrics > div {
-  padding-inline: clamp(0.8rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-inline-start: 0.9rem;
   border-inline-start: 1px solid var(--line);
 }
 
@@ -283,7 +283,6 @@ a {
   line-height: 1.35;
 }
 
-.impact-metrics dd,
 .gathering-metrics dd {
   grid-row: 1;
   color: var(--forest);
@@ -322,8 +321,7 @@ a {
   max-width: 62ch;
 }
 
-.section-intro p,
-.section-note {
+.section-intro p {
   margin-top: 1rem;
   color: var(--ink-muted);
 }
@@ -391,7 +389,7 @@ a {
 
 .gathering-metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-content: center;
   gap: 1rem;
 }
@@ -465,10 +463,6 @@ a {
     gap: 1rem;
   }
 
-  .impact h2 {
-    margin-top: 0;
-  }
-
   .impact-metrics > div:first-child {
     padding-inline-start: 0;
     border: 0;
@@ -488,7 +482,7 @@ a {
   }
 
   .hero-artwork {
-    max-width: 25rem;
+    width: min(52%, 10.5rem);
   }
 
   .impact-metrics > div {
@@ -507,5 +501,69 @@ a {
 @media (forced-colors: active) {
   .button {
     border: 1px solid ButtonText;
+  }
+}
+
+/* Gathering details and optional recaps */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -0.13em;
+}
+
+.roles .icon {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--forest);
+}
+
+.venue .icon,
+.gathering time .icon {
+  margin-inline-end: 0.4rem;
+}
+
+.impact-metrics dd {
+  color: var(--forest);
+  font: 400 1.7rem / 1 var(--display-font);
+  white-space: nowrap;
+}
+
+.gathering:has(.recap) {
+  grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 2fr) minmax(9rem, 0.85fr);
+}
+
+.recap {
+  align-self: center;
+  justify-self: end;
+  display: grid;
+  gap: 0.45rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-content: center;
+  font-weight: 650;
+}
+
+.recap img {
+  display: block;
+  width: min(100%, 11rem);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 48rem) {
+  .gathering:has(.recap) {
+    grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 2.2fr);
+  }
+
+  .recap {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 36rem) {
+  .gathering:has(.recap) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
